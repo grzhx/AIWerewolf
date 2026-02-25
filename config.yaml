@@ -1,0 +1,39 @@
+# AI狼人杀 配置文件
+
+llm:
+  providers:
+    default:
+      api_key: ""
+      base_url: ""
+      model: "claude-opus-4-6-thinking"
+      temperature: 0.7
+      max_tokens: 1024
+
+game:
+  # 玩家配置: name -> llm_provider
+  players:
+    - name: "玩家1"
+      provider: "default"
+    - name: "玩家2"
+      provider: "default"
+    - name: "玩家3"
+      provider: "default"
+    - name: "玩家4"
+      provider: "default"
+    - name: "玩家5"
+      provider: "default"
+    - name: "玩家6"
+      provider: "default"
+    - name: "玩家7"
+      provider: "default"
+
+  # 角色分配 (数量必须与玩家数一致)
+  roles:
+    werewolf: 2
+    seer: 1
+    witch: 1
+    hunter: 1
+    villager: 2
+
+  # 胜利条件: "slaughter_side" (屠边) 或 "slaughter_city" (屠城)
+  win_condition: "slaughter_side"
